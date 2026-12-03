@@ -1,0 +1,11 @@
+{
+  "name": "museo-recetas-perdidas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Museo 3D educativo de recetas antiguas: Roma, Egipto, Maya e Incas.",
+  "scripts": {
+    "test": "node tools/smoke.mjs --no-shots",
+    "smoke": "node tools/smoke.mjs"
+  }
+}

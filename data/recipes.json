@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "title": "Recetas perdidas",
+    "subtitle": "Cuatro materiales antiguos que la ciencia vuelve a investigar",
+    "scope": "Materiales y técnicas documentadas o parcialmente reconstruidas. No incluye fórmulas operativas de armas ni sustancias tóxicas.",
+    "updated": "2026-12-03"
+  },
+  "recipes": [
+    {
+      "id": "roman-concrete",
+      "culture": "Roma",
+      "cultureKey": "roma",
+      "title": "Hormigón romano",
+      "subtitle": "Opus caementicium",
+      "era": "siglos I a.C. – IV d.C.",
+      "status": "Documentado; el control fino del proceso se perdió",
+      "summary": "El hormigón romano combina cal, puzolana volcánica, agua y áridos. Su versión marina se estudia por la formación de minerales que sellan grietas con el agua de mar.",
+      "ingredients": "Cal · puzolana · agua · áridos · en algunos casos ceniza volcánica",
+      "usefulToday": "Cementos de baja huella, infraestructura marina y materiales que se autorreparan.",
+      "research": "Microscopía, difracción de rayos X, tomografía y ensayos de durabilidad en agua de mar.",
+      "sources": [
+        "Vitruvio, De architectura, libro II",
+        "Plinio el Viejo, Naturalis Historia, libro 36",
+        "Jackson et al. (2017), mineral cements in Roman marine concrete, American Mineralogist"
+      ],
+      "safety": "Material de construcción; no requiere precauciones especiales más allá del polvo de sílice y la cal.",
+      "model": "models/roman-concrete.glb",
+      "poster": "assets/img/roman-concrete.webp",
+      "modelLabel": "Modelo 3D de un cubo seccionado de hormigón romano marino",
+      "accent": "#9f3a2f"
+    },
+    {
+      "id": "egyptian-blue",
+      "culture": "Egipto",
+      "cultureKey": "egipto",
+      "title": "Azul egipcio",
+      "subtitle": "El primer pigmento sintético",
+      "era": "c. 3100 a.C. – época romana",
+      "status": "Receta perdida; reconstruida en laboratorio",
+      "summary": "Un pigmento de cobre y sílice que se obtiene con cal y calor controlado. La receta antigua no se conserva, pero su composición se ha redisuelto y hoy se estudia por su luminiscencia infrarroja.",
+      "ingredients": "Sílice · compuesto de cobre · cal · calor controlado",
+      "usefulToday": "Tintas de seguridad, conservación de arte y sensores que brillarían en infrarrojo.",
+      "research": "Espectroscopía, difracción, electroimagen y reconstrucción de la cocción.",
+      "sources": [
+        "Plinio el Viejo, Naturalis Historia, libro 35",
+        "Vitruvio, De architectura, libro VII",
+        "Tite et al. (2008), the production of Egyptian blue pigment, Journal of Archaeological Science"
+      ],
+      "safety": "Pigmento de cobre; evitar inhalar polvo y manipular con guantes en laboratorio.",
+      "model": "models/egyptian-blue.glb",
+      "poster": "assets/img/egyptian-blue.webp",
+      "modelLabel": "Modelo 3D de un cuenco cerámico con pigmento azul egipcio",
+      "accent": "#1f4f8f"
+    },
+    {
+      "id": "maya-rubber",
+      "culture": "Maya",
+      "cultureKey": "maya",
+      "title": "Caucho maya",
+      "subtitle": "Polímero vegetal antes de la vulcanización",
+      "era": "c. 1500 a.C. – 900 d.C.",
+      "status": "Parcialmente reconstruido",
+      "summary": "Los mayas mezclaban látex de higo con jugo de campanilla para obtener un caucho más duro y elástico. La química exacta se sigue investigando.",
+      "ingredients": "Látex vegetal · jugo de campanilla · calor y manipulación",
+      "usefulToday": "Polímeros sostenibles, adhesivos y materiales elásticos de origen vegetal.",
+      "research": "Reometría, espectroscopía, análisis de residuos y arqueología experimental.",
+      "sources": [
+        "Hosler, Burkett y Tarkanian (1999), prehistoric polymers, Science",
+        "Hosler (1994), The Sounds and Colors of Power",
+        "Coe (1999), The Maya"
+      ],
+      "safety": "El látex crudo puede irritar la piel; no ingerir.",
+      "model": "models/maya-rubber-ball.glb",
+      "poster": "assets/img/maya-rubber-ball.webp",
+      "modelLabel": "Modelo 3D de una pelota de caucho maya",
+      "accent": "#2f6b5a"
+    },
+    {
+      "id": "inca-chuno",
+      "culture": "Incas",
+      "cultureKey": "incas",
+      "title": "Chuño",
+      "subtitle": "Liofilización andina",
+      "era": "c. 1200 – 1532 d.C.",
+      "status": "Técnica viva; documentada y practicada",
+      "summary": "Las papas se congelan de noche, se deshidratan al sol y se frotan para eliminar humedad. El chuño puede conservarse durante años y es un antecedente de la liofilización.",
+      "ingredients": "Papa · frío nocturno · sol · frotado y ventilación",
+      "usefulToday": "Conservación de alimentos, seguridad alimentaria y procesos de liofilización de bajo consumo.",
+      "research": "Tecnología de alimentos, estudios de almacenamiento, etnografía andina y análisis de nutrientes.",
+      "sources": [
+        "Murra (1980), The Economic Organization of the Inka State",
+        "D'Altroy (2002), The Incas",
+        "Trabajos etnográficos sobre el chuño en los Andes"
+      ],
+      "safety": "Alimento; manipular con higiene y secar bien para evitar hongos.",
+      "model": "models/inca-chuno-platform.glb",
+      "poster": "assets/img/inca-chuno-platform.webp",
+      "modelLabel": "Modelo 3D de una plataforma andina de liofilización con chuño",
+      "accent": "#a56a2a"
+    }
+  ]
+}

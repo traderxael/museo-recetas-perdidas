@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Museo 3D de recetas perdidas: hormigón romano, azul egipcio, caucho maya y chuño inca. Materiales antiguos que la ciencia vuelve a investigar.">
+  <meta name="color-scheme" content="light">
+  <title>Recetas perdidas · museo 3D</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="kicker">Museo de materiales · arqueología experimental</p>
+      <h1>Recetas <em>perdidas</em></h1>
+      <p class="dek">Cuatro materiales antiguos que la ciencia vuelve a investigar. Modelos 3D para mirar de cerca, ingredientes y evidencia para entender qué se perdió y qué podríamos recuperar.</p>
+      <p class="meta"><span>4 culturas</span><span>4 modelos 3D</span><span>sin fórmulas operativas</span></p>
+    </div>
+    <div class="masthead-mark" aria-hidden="true">
+      <span class="mark-line"></span>
+      <span class="mark-caption">Roma · Egipto · Maya · Incas</span>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="Filtrar por cultura">
+    <div class="filters-inner">
+      <span class="filters-label">Cultura</span>
+      <div class="filter-group" role="group" aria-label="Cultura">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">Todas</button>
+        <button class="filter" type="button" data-filter="roma" aria-pressed="false">Roma</button>
+        <button class="filter" type="button" data-filter="egipto" aria-pressed="false">Egipto</button>
+        <button class="filter" type="button" data-filter="maya" aria-pressed="false">Maya</button>
+        <button class="filter" type="button" data-filter="incas" aria-pressed="false">Incas</button>
+      </div>
+      <p class="filter-count" id="filter-count" role="status" aria-live="polite">4 piezas</p>
+    </div>
+  </nav>
+
+  <main id="contenido" class="museum">
+    <div class="museum-inner">
+      <div id="grid" class="grid" aria-busy="true"></div>
+      <noscript>
+        <div class="notice">
+          <h2>Activa JavaScript para ver las fichas</h2>
+          <p>Este museo carga las cuatro fichas desde <code>data/recipes.json</code>. También puedes consultar el archivo directamente o el README.</p>
+        </div>
+      </noscript>
+      <div id="error" class="notice" hidden>
+        <h2>No se pudieron cargar las fichas</h2>
+        <p id="error-detail">Sirve la carpeta por HTTP y vuelve a intentar.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <p><strong>Recetas perdidas</strong> · proyecto educativo de divulgación científica.</p>
+      <p>Los modelos 3D son reconstrucciones interpretativas generadas con Hyper3D Rodin. No son piezas arqueológicas escaneadas.</p>
+      <p class="safety-note">No se incluyen fórmulas operativas de armas, incendiarios ni sustancias tóxicas.</p>
+    </div>
+  </footer>
+</body>
+</html>
