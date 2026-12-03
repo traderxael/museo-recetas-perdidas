@@ -2,6 +2,8 @@
 
 Cuatro materiales antiguos que la ciencia vuelve a investigar: **hormigón romano**, **azul egipcio**, **caucho maya** y **chuño inca**. Cada ficha incluye una reconstrucción 3D, el estado de la evidencia, por qué importa hoy y cómo se estudia.
 
+[Ver en GitHub Pages](https://traderxael.github.io/museo-recetas-perdidas/) · [Repositorio](https://github.com/traderxael/museo-recetas-perdidas)
+
 > **Alcance y seguridad.** Este proyecto es educativo y de divulgación científica. No contiene fórmulas operativas de armas, incendiarios ni sustancias tóxicas. Las “recetas” se describen a nivel de ingredientes y principios, no como procedimientos listos para reproducir.
 
 ## Ver el museo
