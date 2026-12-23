@@ -17,6 +17,10 @@ const PORT = 8124;
 const CDP_PORT = 9334;
 
 const CHROME = [
+  process.env.CHROME_PATH || "",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
   path.join(process.env.ProgramFiles || "C:\\Program Files", "Google\\Chrome\\Application\\chrome.exe"),
   path.join(process.env["ProgramFiles(x86)"] || "C:\\Program Files (x86)", "Google\\Chrome\\Application\\chrome.exe"),
   path.join(process.env.LOCALAPPDATA || "", "Google\\Chrome\\Application\\chrome.exe"),
@@ -164,40 +168,52 @@ async function main() {
       await sleep(150);
       const state = await cdp.eval(`(() => ({
         cards: document.querySelectorAll('.card').length,
-        busy: document.querySelector('#grid')?.getAttribute('aria-busy'),
+        busyR: document.querySelector('#grid')?.getAttribute('aria-busy'),
+        busyT: document.querySelector('#grid-tools')?.getAttribute('aria-busy'),
         count: document.querySelector('#filter-count')?.textContent,
         error: document.querySelector('#error')?.hidden === false
       }))()`);
-      if (state.cards === 4 && state.busy === "false") {
+      if (state.cards === 11 && state.busyR === "false" && state.busyT === "false") {
         ready = true;
         break;
       }
       if (state.error) break;
     }
-    check("Renderiza 4 fichas", ready);
-    check("Contador inicial", (await cdp.eval("document.querySelector('#filter-count')?.textContent")) === "4 piezas");
+    check("Renderiza 11 fichas", ready);
+    check("Contador inicial", (await cdp.eval("document.querySelector('#filter-count')?.textContent")) === "11 piezas");
 
     await cdp.eval("document.querySelector('[data-filter=\"maya\"]')?.click()");
     await sleep(150);
     const maya = await cdp.eval(`(() => ({
       visible: [...document.querySelectorAll('.card')].filter(c => !c.hidden).length,
-      title: [...document.querySelectorAll('.card')].find(c => !c.hidden)?.querySelector('h2')?.textContent,
+      titles: [...document.querySelectorAll('.card')].filter(c => !c.hidden).map(c => c.querySelector('h3')?.textContent),
       pressed: document.querySelector('[data-filter="maya"]')?.getAttribute('aria-pressed'),
       count: document.querySelector('#filter-count')?.textContent
     }))()`);
-    check("Filtro Maya", maya.visible === 1 && maya.title === "Caucho maya" && maya.pressed === "true", JSON.stringify(maya));
-    check("Contador Maya", maya.count === "1 pieza", maya.count);
+    check("Filtro Maya", maya.visible === 2 && maya.titles.includes("Caucho maya") && maya.titles.includes("Metate y mano") && maya.pressed === "true", JSON.stringify(maya));
+    check("Contador Maya", maya.count === "2 piezas", maya.count);
+
+    await cdp.eval("document.querySelector('[data-filter=\"china\"]')?.click()");
+    await sleep(150);
+    const china = await cdp.eval(`(() => ({
+      visible: [...document.querySelectorAll('.card')].filter(c => !c.hidden).length,
+      title: [...document.querySelectorAll('.card')].find(c => !c.hidden)?.querySelector('h3')?.textContent,
+      pressed: document.querySelector('[data-filter="china"]')?.getAttribute('aria-pressed'),
+      count: document.querySelector('#filter-count')?.textContent
+    }))()`);
+    check("Filtro China", china.visible === 1 && china.title === "Olla de riego enterrada" && china.pressed === "true", JSON.stringify(china));
+    check("Contador China", china.count === "1 pieza", china.count);
 
     await cdp.eval("document.querySelector('[data-filter=\"all\"]')?.click()");
     await sleep(150);
-    check("Volver a Todas", (await cdp.eval("[...document.querySelectorAll('.card')].filter(c => !c.hidden).length")) === 4);
+    check("Volver a Todas", (await cdp.eval("[...document.querySelectorAll('.card')].filter(c => !c.hidden).length")) === 11);
 
     const models = await cdp.eval(`(() => ({
       viewers: document.querySelectorAll('model-viewer').length,
       srcs: [...document.querySelectorAll('model-viewer')].map(v => v.getAttribute('src')),
       posters: [...document.querySelectorAll('model-viewer')].every(v => !!v.getAttribute('poster'))
     }))()`);
-    check("Cuatro visores 3D", models.viewers === 4 && models.srcs.every(Boolean) && models.posters, JSON.stringify(models));
+    check("Once visores 3D", models.viewers === 11 && models.srcs.every(Boolean) && models.posters, JSON.stringify(models));
 
     for (const width of [320, 768, 1440]) {
       await cdp.send("Emulation.setDeviceMetricsOverride", {
@@ -212,7 +228,7 @@ async function main() {
         scroll: document.documentElement.scrollWidth,
         cards: [...document.querySelectorAll('.card')].filter(c => !c.hidden).length
       }))()`);
-      check(`Sin desbordamiento horizontal a ${width}px`, layout.scroll <= layout.inner && layout.cards === 4, JSON.stringify(layout));
+      check(`Sin desbordamiento horizontal a ${width}px`, layout.scroll <= layout.inner && layout.cards === 11, JSON.stringify(layout));
       if (SHOTS && width === 320) {
         const shot = await cdp.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
         fs.writeFileSync(path.join(SHOTS, "museo-mobile.png"), Buffer.from(shot.data, "base64"));

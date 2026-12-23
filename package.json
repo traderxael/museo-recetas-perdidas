@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Museo 3D educativo de recetas antiguas: Roma, Egipto, Maya e Incas.",
   "scripts": {
+    "validate": "node tools/validate-data.mjs",
     "test": "node tools/smoke.mjs --no-shots",
     "smoke": "node tools/smoke.mjs"
   }
